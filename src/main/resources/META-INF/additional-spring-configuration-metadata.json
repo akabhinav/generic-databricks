@@ -1,0 +1,61 @@
+{
+  "groups": [
+    {
+      "name": "databricks",
+      "type": "com.databricks.crud.config.DatabricksProperties",
+      "sourceType": "com.databricks.crud.config.DatabricksProperties",
+      "description": "Configuration properties for Databricks CRUD Service."
+    },
+    {
+      "name": "databricks.connection-pool",
+      "type": "com.databricks.crud.config.DatabricksProperties$ConnectionPoolProperties",
+      "sourceType": "com.databricks.crud.config.DatabricksProperties",
+      "description": "Connection pool configuration."
+    },
+    {
+      "name": "databricks.query",
+      "type": "com.databricks.crud.config.DatabricksProperties$QueryProperties",
+      "sourceType": "com.databricks.crud.config.DatabricksProperties",
+      "description": "Query execution configuration."
+    },
+    {
+      "name": "databricks.retry",
+      "type": "com.databricks.crud.config.DatabricksProperties$RetryProperties",
+      "sourceType": "com.databricks.crud.config.DatabricksProperties",
+      "description": "Retry configuration."
+    },
+    {
+      "name": "databricks.cache",
+      "type": "com.databricks.crud.config.DatabricksProperties$CacheProperties",
+      "sourceType": "com.databricks.crud.config.DatabricksProperties",
+      "description": "Cache configuration."
+    },
+    {
+      "name": "databricks.metrics",
+      "type": "com.databricks.crud.config.DatabricksProperties$MetricsProperties",
+      "sourceType": "com.databricks.crud.config.DatabricksProperties",
+      "description": "Metrics configuration."
+    }
+  ],
+  "properties": [
+    {
+      "name": "databricks.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Whether to enable Databricks CRUD auto-configuration.",
+      "defaultValue": true
+    },
+    {
+      "name": "databricks.default-catalog",
+      "type": "java.lang.String",
+      "description": "The default catalog to use when not specified in entity annotations.",
+      "defaultValue": "main"
+    },
+    {
+      "name": "databricks.default-schema",
+      "type": "java.lang.String",
+      "description": "The default schema to use when not specified in entity annotations.",
+      "defaultValue": "default"
+    }
+  ],
+  "hints": []
+}

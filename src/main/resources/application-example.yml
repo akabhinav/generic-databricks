@@ -1,0 +1,120 @@
+# Example configuration for Generic Databricks CRUD Service
+# Copy this file to application.yml and update with your settings
+
+databricks:
+  # Enable/disable the library
+  enabled: true
+
+  # Default catalog and schema (used when not specified in @DatabricksTable)
+  default-catalog: main
+  default-schema: default
+
+  # Name of the default workspace to use
+  default-workspace: production
+
+  # Workspace configurations
+  workspaces:
+    production:
+      # Databricks workspace host
+      host: your-workspace.cloud.databricks.com
+
+      # HTTP path from SQL warehouse connection details
+      http-path: /sql/1.0/warehouses/your-warehouse-id
+
+      # Authentication - choose one method
+      # Option 1: Personal Access Token
+      token: ${DATABRICKS_TOKEN}
+      auth-type: TOKEN
+
+      # Option 2: Service Principal (OAuth)
+      # client-id: ${DATABRICKS_CLIENT_ID}
+      # client-secret: ${DATABRICKS_CLIENT_SECRET}
+      # auth-type: SERVICE_PRINCIPAL
+
+      # Default catalog/schema for this workspace
+      catalog: main
+      schema: default
+
+      # SSL/TLS settings
+      ssl-enabled: true
+      # trust-store-path: /path/to/truststore.jks
+      # trust-store-password: ${TRUSTSTORE_PASSWORD}
+
+    # Additional workspace example
+    development:
+      host: dev-workspace.cloud.databricks.com
+      http-path: /sql/1.0/warehouses/dev-warehouse-id
+      token: ${DEV_DATABRICKS_TOKEN}
+      auth-type: TOKEN
+      catalog: dev_catalog
+      schema: dev_schema
+
+  # HikariCP Connection Pool settings
+  connection-pool:
+    maximum-pool-size: 10
+    minimum-idle: 5
+    connection-timeout: 30s
+    idle-timeout: 10m
+    max-lifetime: 30m
+    validation-timeout: 5s
+    leak-detection-threshold: 2m
+
+  # Query execution settings
+  query:
+    # Default query timeout
+    timeout: 5m
+
+    # Number of rows to fetch at once
+    fetch-size: 1000
+
+    # Batch size for bulk operations
+    batch-size: 1000
+
+    # Maximum rows to return
+    max-rows: 10000
+
+    # SQL logging
+    log-sql: false
+    log-slow-queries: true
+    slow-query-threshold: 5s
+
+  # Retry configuration for transient failures
+  retry:
+    enabled: true
+    max-attempts: 3
+    initial-backoff: 500ms
+    max-backoff: 5s
+    backoff-multiplier: 2.0
+
+  # Result caching (use with caution)
+  cache:
+    enabled: false
+    expiration: 5m
+    max-size: 1000
+    cache-metadata: true
+
+  # Metrics collection
+  metrics:
+    enabled: true
+    prefix: databricks.crud
+    include-tags: true
+
+# Spring Boot Actuator for monitoring
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+# Logging configuration
+logging:
+  level:
+    com.databricks.crud: INFO
+    com.zaxxer.hikari: WARN
+    org.mybatis: WARN

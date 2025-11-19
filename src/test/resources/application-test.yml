@@ -1,0 +1,52 @@
+databricks:
+  enabled: true
+  default-catalog: test_catalog
+  default-schema: test_schema
+  default-workspace: test
+
+  workspaces:
+    test:
+      host: test.cloud.databricks.com
+      http-path: /sql/1.0/warehouses/test123
+      token: test-token
+      catalog: test_catalog
+      schema: test_schema
+      auth-type: TOKEN
+      ssl-enabled: true
+
+  connection-pool:
+    maximum-pool-size: 5
+    minimum-idle: 2
+    connection-timeout: 10s
+    idle-timeout: 5m
+    max-lifetime: 15m
+
+  query:
+    timeout: 1m
+    fetch-size: 100
+    batch-size: 100
+    max-rows: 1000
+    log-sql: true
+    log-slow-queries: true
+    slow-query-threshold: 1s
+
+  retry:
+    enabled: true
+    max-attempts: 2
+    initial-backoff: 100ms
+    max-backoff: 1s
+    backoff-multiplier: 2.0
+
+  cache:
+    enabled: false
+    expiration: 1m
+    max-size: 100
+
+  metrics:
+    enabled: true
+    prefix: test.databricks
+    include-tags: true
+
+logging:
+  level:
+    com.databricks.crud: DEBUG
